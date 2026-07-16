@@ -285,6 +285,17 @@
             </li>
 
             @if (in_array(Auth::user()->role, ['Superadmin', 'Admin']))
+                <li class="nav-heading">Operasional</li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('shipment.*') ? '' : 'collapsed' }}"
+                        href="{{ route('shipment.index') }}">
+                        <i class='bx bx-send'></i>
+                        <span>Pengiriman (Shipments)</span>
+                    </a>
+                </li>
+            @endif
+
+            @if (in_array(Auth::user()->role, ['Superadmin', 'Admin']))
                 <li class="nav-heading">Master Data</li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('branch.*') ? '' : 'collapsed' }}"

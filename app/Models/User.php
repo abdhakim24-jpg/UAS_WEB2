@@ -34,4 +34,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(AddressBook::class);
     }
+
+    public function sentShipments()
+    {
+        return $this->hasMany(Shipment::class, 'sender_id');
+    }
+
+    public function receivedShipments()
+    {
+        return $this->hasMany(Shipment::class, 'receiver_id');
+    }
 }

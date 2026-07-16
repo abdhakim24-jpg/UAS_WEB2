@@ -12,4 +12,8 @@ class Branch extends Model
 {
     /** @use HasFactory<\Database\Factories\BranchFactory> */
     use HasFactory;
+    public function shipments()
+    {
+        return $this->hasMany(Shipment::class, 'origin_branch_id');
+    }
 }

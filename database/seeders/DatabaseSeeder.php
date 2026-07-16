@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             VehicleSeeder::class,
             PromoSeeder::class,
             AddressBookSeeder::class,
+            ShipmentSeeder::class,
         ]);
     }
 }
