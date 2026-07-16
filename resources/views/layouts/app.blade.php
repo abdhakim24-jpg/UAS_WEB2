@@ -298,10 +298,24 @@
             @if (in_array(Auth::user()->role, ['Superadmin', 'Admin']))
                 <li class="nav-heading">Operasional</li>
                 <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('scanner.*') ? '' : 'collapsed' }}"
+                        href="{{ route('scanner.index') }}">
+                        <i class='bx bx-barcode-reader'></i>
+                        <span>Scanner (Mass Update)</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('shipment.*') ? '' : 'collapsed' }}"
                         href="{{ route('shipment.index') }}">
                         <i class='bx bx-send'></i>
                         <span>Pengiriman (Shipments)</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('cod.*') ? '' : 'collapsed' }}"
+                        href="{{ route('cod.index') }}">
+                        <i class='bx bx-money'></i>
+                        <span>Rekonsiliasi COD</span>
                     </a>
                 </li>
                 <li class="nav-item">

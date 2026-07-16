@@ -38,11 +38,14 @@
                                     <span class="badge bg-info text-dark">{{ $shipment->current_status }}</span>
                                 @endif
                             </td>
-                            <td>
+                            <td class="text-nowrap">
                                 <button type="button" class="btn btn-info btn-sm btn-detail"
                                     data-route="{{ route('shipment.show', $shipment) }}">
                                     <i class='bx bx-show'></i>
                                 </button>
+                                <a href="{{ route('shipment.label', $shipment) }}" target="_blank" class="btn btn-secondary btn-sm">
+                                    <i class='bx bx-printer'></i>
+                                </a>
                                 <a href="{{ route('shipment.edit', $shipment) }}" class="btn btn-warning btn-sm">
                                     <i class='bx bx-edit-alt'></i>
                                 </a>

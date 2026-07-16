@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-#[Fillable(['shipment_id', 'promo_id', 'amount_paid', 'payment_method', 'status'])]
+#[Fillable(['shipment_id', 'promo_id', 'amount_paid', 'payment_method', 'status', 'is_cod', 'cod_collected_by', 'is_reconciled'])]
 class Payment extends Model
 {
     /** @use HasFactory<\Database\Factories\PaymentFactory> */
@@ -21,5 +21,10 @@ class Payment extends Model
     public function promo()
     {
         return $this->belongsTo(Promo::class);
+    }
+
+    public function collectedBy()
+    {
+        return $this->belongsTo(User::class, 'cod_collected_by');
     }
 }

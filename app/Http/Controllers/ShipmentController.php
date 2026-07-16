@@ -143,4 +143,11 @@ class ShipmentController extends Controller
             return back()->withError('Gagal menambahkan riwayat: ' . $e->getMessage());
         }
     }
+
+    public function printLabel(Shipment $shipment)
+    {
+        return view('shipment.label', [
+            'shipment' => $shipment->load(['sender', 'receiver', 'originBranch', 'service'])
+        ]);
+    }
 }

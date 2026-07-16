@@ -13,6 +13,16 @@
             @endif
         </div>
         
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="card-title mb-0">Detail Pengiriman</h5>
+            <div>
+                <a href="{{ route('shipment.label', $shipment) }}" target="_blank" class="btn btn-secondary me-2">
+                    <i class="bi bi-printer"></i> Cetak Label
+                </a>
+                <a href="{{ route('shipment.index') }}" class="btn btn-outline-secondary">Kembali</a>
+            </div>
+        </div>
+
         <div class="row mb-3">
             <div class="col-6">
                 <h6 class="text-muted mb-1">Pengirim</h6>

@@ -28,8 +28,18 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('/user', UserController::class)->middleware('role:Superadmin');
     
+    Route::get('/shipment/{shipment}/label', [\App\Http\Controllers\ShipmentController::class, 'printLabel'])->name('shipment.label')->middleware('role:Superadmin,Admin');
     Route::post('/shipment/{shipment}/tracking', [\App\Http\Controllers\ShipmentController::class, 'storeTracking'])->name('shipment.tracking.store')->middleware('role:Superadmin,Admin');
     Route::resource('/shipment', \App\Http\Controllers\ShipmentController::class)->middleware('role:Superadmin,Admin');
+    
+    // COD Reconciliation
+    Route::get('/cod', [\App\Http\Controllers\CodController::class, 'index'])->name('cod.index')->middleware('role:Superadmin,Admin');
+    Route::post('/cod/reconcile', [\App\Http\Controllers\CodController::class, 'reconcile'])->name('cod.reconcile')->middleware('role:Superadmin,Admin');
+    
+    // Scanner / Mass Update
+    Route::get('/scanner', [\App\Http\Controllers\ScannerController::class, 'index'])->name('scanner.index')->middleware('role:Superadmin,Admin');
+    Route::post('/scanner/process', [\App\Http\Controllers\ScannerController::class, 'process'])->name('scanner.process')->middleware('role:Superadmin,Admin');
+
     Route::resource('/payment', \App\Http\Controllers\PaymentController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/complaint', \App\Http\Controllers\ComplaintController::class);
     Route::resource('/branch', \App\Http\Controllers\BranchController::class)->middleware('role:Superadmin,Admin');
