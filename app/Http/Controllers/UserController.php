@@ -42,7 +42,9 @@ class UserController extends Controller
             'password' => 'required|min:8',
             'passwordconfirm' => 'required|same:password',
             'email' => 'required|email|lowercase|unique:users,email',
-            'avatar' => 'nullable|image|mimes:png,jpg,jpeg,svg|max:512'
+            'avatar' => 'nullable|image|mimes:png,jpg,jpeg,svg|max:512',
+            'phone_number' => 'nullable|string|max:20',
+            'address' => 'nullable|string'
         ], [
             'name.required' => 'Nama wajib diisi',
             'role.required' => 'Role wajib diisi',
@@ -112,7 +114,9 @@ class UserController extends Controller
             'password' => 'nullable|min:8',
             'passwordconfirm' => 'nullable|same:password',
             'email' => 'required|email|lowercase|unique:users,email,' . $user->id,
-            'avatar' => 'nullable|image|mimes:png,jpg,jpeg,svg|max:512'
+            'avatar' => 'nullable|image|mimes:png,jpg,jpeg,svg|max:512',
+            'phone_number' => 'nullable|string|max:20',
+            'address' => 'nullable|string'
         ], [
             'name.required' => 'Nama wajib diisi',
             'role.required' => 'Role wajib diisi',

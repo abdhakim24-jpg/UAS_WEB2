@@ -22,6 +22,26 @@
             <div class="list-group-item px-0 border-0">
                 <div class="row">
                     <div class="col-4 text-muted">
+                        <i class='bx bx-phone me-2'></i>Telepon
+                    </div>
+                    <div class="col-8 fw-semibold">
+                        {{ $user->phone_number ?? '-' }}
+                    </div>
+                </div>
+            </div>
+            <div class="list-group-item px-0 border-0">
+                <div class="row">
+                    <div class="col-4 text-muted">
+                        <i class='bx bx-home me-2'></i>Alamat
+                    </div>
+                    <div class="col-8 fw-semibold">
+                        {{ $user->address ?? '-' }}
+                    </div>
+                </div>
+            </div>
+            <div class="list-group-item px-0 border-0">
+                <div class="row">
+                    <div class="col-4 text-muted">
                         <i class='bx bx-calendar-plus me-2'></i>Dibuat
                     </div>
                     <div class="col-8">

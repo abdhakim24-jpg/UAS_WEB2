@@ -18,11 +18,22 @@ class UserSeeder extends Seeder
                 'name' => 'Tamus Tahir',
                 'email' => 'tamus@gmail.com',
                 'role' => 'Superadmin',
+                'phone_number' => '08111111111',
+                'address' => 'Jl. Superadmin No. 1'
             ],
             [
-                'name' => 'Joh Doe',
-                'email' => 'admin@gmail.com',
+                'name' => 'Admin Cabang 1',
+                'email' => 'admin1@gmail.com',
                 'role' => 'Admin',
+                'phone_number' => '08222222221',
+                'address' => 'Jl. Admin Cabang 1'
+            ],
+            [
+                'name' => 'Admin Cabang 2',
+                'email' => 'admin2@gmail.com',
+                'role' => 'Admin',
+                'phone_number' => '08222222222',
+                'address' => 'Jl. Admin Cabang 2'
             ],
         ];
 
@@ -35,7 +46,19 @@ class UserSeeder extends Seeder
                 'name' => $user['name'],
                 'email' => $user['email'],
                 'role' => $user['role'],
+                'phone_number' => $user['phone_number'],
+                'address' => $user['address'],
             ]);
         }
+
+        // Generate 3 Kurir
+        User::factory()->count(3)->create([
+            'role' => 'Kurir'
+        ]);
+
+        // Generate 5 Pelanggan
+        User::factory()->count(5)->create([
+            'role' => 'Pelanggan'
+        ]);
     }
 }
