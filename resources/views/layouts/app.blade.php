@@ -284,6 +284,31 @@
                 </a>
             </li>
 
+            @if (in_array(Auth::user()->role, ['Superadmin', 'Admin']))
+                <li class="nav-heading">Master Data</li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('branch.*') ? '' : 'collapsed' }}"
+                        href="{{ route('branch.index') }}">
+                        <i class='bx bx-store-alt'></i>
+                        <span>Cabang (Branch)</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('service.*') ? '' : 'collapsed' }}"
+                        href="{{ route('service.index') }}">
+                        <i class='bx bx-package'></i>
+                        <span>Layanan (Service)</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('vehicle.*') ? '' : 'collapsed' }}"
+                        href="{{ route('vehicle.index') }}">
+                        <i class='bx bx-car'></i>
+                        <span>Armada (Vehicle)</span>
+                    </a>
+                </li>
+            @endif
+
             @if (Auth::user()->role == 'Superadmin')
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('user.*') ? '' : 'collapsed' }}"
