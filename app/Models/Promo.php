@@ -12,4 +12,8 @@ class Promo extends Model
 {
     /** @use HasFactory<\Database\Factories\PromoFactory> */
     use HasFactory;
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
 }

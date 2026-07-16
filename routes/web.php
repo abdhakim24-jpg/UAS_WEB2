@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
     
     Route::post('/shipment/{shipment}/tracking', [\App\Http\Controllers\ShipmentController::class, 'storeTracking'])->name('shipment.tracking.store')->middleware('role:Superadmin,Admin');
     Route::resource('/shipment', \App\Http\Controllers\ShipmentController::class)->middleware('role:Superadmin,Admin');
+    Route::resource('/payment', \App\Http\Controllers\PaymentController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/branch', \App\Http\Controllers\BranchController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/service', \App\Http\Controllers\ServiceController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/vehicle', \App\Http\Controllers\VehicleController::class)->middleware('role:Superadmin,Admin');

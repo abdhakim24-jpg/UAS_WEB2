@@ -37,4 +37,9 @@ class Shipment extends Model
     {
         return $this->hasMany(TrackingHistory::class);
     }
+
+    public function payment()
+    {
+        return $this->hasOne(Payment::class);
+    }
 }

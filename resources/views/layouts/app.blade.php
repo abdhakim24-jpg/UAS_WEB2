@@ -304,6 +304,13 @@
                         <span>Pengiriman (Shipments)</span>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('payment.*') ? '' : 'collapsed' }}"
+                        href="{{ route('payment.index') }}">
+                        <i class='bx bx-wallet'></i>
+                        <span>Keuangan (Payments)</span>
+                    </a>
+                </li>
             @endif
 
             @if (in_array(Auth::user()->role, ['Superadmin', 'Admin']))

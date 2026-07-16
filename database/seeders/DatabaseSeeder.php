@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             AddressBookSeeder::class,
             ShipmentSeeder::class,
             TrackingHistorySeeder::class,
+            PaymentSeeder::class,
         ]);
     }
 }

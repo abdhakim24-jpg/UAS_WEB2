@@ -50,7 +50,14 @@ class ShipmentController extends Controller
         DB::beginTransaction();
 
         try {
-            Shipment::create($validate);
+            $shipment = Shipment::create($validate);
+            
+            // Create pending payment
+            $shipment->payment()->create([
+                'amount_paid' => 0,
+                'status' => 'Pending'
+            ]);
+
             DB::commit();
             return to_route('shipment.index')->withSuccess('Pengiriman berhasil dibuat');
         } catch (\Exception $e) {
