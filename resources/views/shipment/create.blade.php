@@ -97,6 +97,16 @@
                         <input type="number" step="0.1" min="0.1" class="form-control @error('weight_kg') is-invalid @enderror" id="weight_kg" name="weight_kg" value="{{ old('weight_kg') }}" required>
                         @error('weight_kg') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
+
+                    <div class="mb-4">
+                        <label for="payment_method" class="form-label required">Metode Pembayaran</label>
+                        <select class="form-select @error('payment_method') is-invalid @enderror" id="payment_method" name="payment_method" required>
+                            <option value="Cash" @selected(old('payment_method') == 'Cash')>Cash (Tunai)</option>
+                            <option value="Wallet" @selected(old('payment_method') == 'Wallet')>Corporate Wallet (B2B)</option>
+                        </select>
+                        <small class="text-muted">Pilih Corporate Wallet jika Anda adalah pelanggan B2B dengan saldo aktif.</small>
+                        @error('payment_method') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
                 </div>
             </div>
 

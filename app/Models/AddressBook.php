@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-#[Fillable(['user_id', 'contact_name', 'phone', 'full_address'])]
+#[Fillable(['user_id', 'contact_name', 'phone', 'full_address', 'latitude', 'longitude'])]
 class AddressBook extends Model
 {
     /** @use HasFactory<\Database\Factories\AddressBookFactory> */

@@ -23,6 +23,14 @@ class Shipment extends Model
         return $this->belongsTo(User::class, 'receiver_id');
     }
 
+    public function receiverAddressBook()
+    {
+        // assuming receiver has an address book
+        // we can fetch the first one for the map if there's no direct relation to a specific address book
+        // but wait, is it related to a specific address? In task 6 I used string for receiver_name? No, receiver_id is user.
+        return $this->hasOne(AddressBook::class, 'user_id', 'receiver_id')->latestOfMany();
+    }
+
     public function originBranch()
     {
         return $this->belongsTo(Branch::class, 'origin_branch_id');

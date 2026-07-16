@@ -36,7 +36,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/cod', [\App\Http\Controllers\CodController::class, 'index'])->name('cod.index')->middleware('role:Superadmin,Admin');
     Route::post('/cod/reconcile', [\App\Http\Controllers\CodController::class, 'reconcile'])->name('cod.reconcile')->middleware('role:Superadmin,Admin');
     
-    // Scanner / Mass Update
+    Route::get('/wallet', [App\Http\Controllers\WalletController::class, 'index'])->name('wallet.index');
+    Route::post('/wallet/topup', [App\Http\Controllers\WalletController::class, 'topup'])->name('wallet.topup');
+
+    // Courier routes
+    Route::get('/route', [\App\Http\Controllers\RouteController::class, 'index'])->name('route.index')->middleware('role:Kurir,Admin,Superadmin');
     Route::get('/scanner', [\App\Http\Controllers\ScannerController::class, 'index'])->name('scanner.index')->middleware('role:Superadmin,Admin');
     Route::post('/scanner/process', [\App\Http\Controllers\ScannerController::class, 'process'])->name('scanner.process')->middleware('role:Superadmin,Admin');
 
@@ -46,7 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/service', \App\Http\Controllers\ServiceController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/vehicle', \App\Http\Controllers\VehicleController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/promo', \App\Http\Controllers\PromoController::class)->middleware('role:Superadmin,Admin');
-    Route::resource('/address-book', \App\Http\Controllers\AddressBookController::class)->middleware('role:Customer');
+    Route::resource('/address-book', \App\Http\Controllers\AddressBookController::class)->middleware('role:Pelanggan');
 
     Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');
     Route::put('/setting/{setting}/update', [SettingController::class, 'update'])->name('setting.update');

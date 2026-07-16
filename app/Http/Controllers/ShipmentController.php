@@ -40,6 +40,7 @@ class ShipmentController extends Controller
             'weight_kg' => 'required|numeric|min:0.1',
             'has_insurance' => 'nullable|boolean',
             'insurance_value' => 'required_if:has_insurance,1|nullable|numeric|min:0',
+            'payment_method' => 'required|in:Cash,Wallet',
         ]);
 
         $sender = User::findOrFail($validate['sender_id']);
@@ -58,6 +59,21 @@ class ShipmentController extends Controller
         DB::beginTransaction();
 
         try {
+            // Check Wallet if payment method is Wallet
+            if ($validate['payment_method'] === 'Wallet') {
+                $wallet = \App\Models\Wallet::where('user_id', $sender->id)->lockForUpdate()->first();
+                if (!$wallet || $wallet->balance < $totalCost) {
+                    throw new \Exception('Saldo Corporate Wallet tidak mencukupi. Sisa saldo: Rp ' . ($wallet ? number_format($wallet->balance, 0, ',', '.') : 0));
+                }
+                
+                $wallet->decrement('balance', $totalCost);
+                $wallet->transactions()->create([
+                    'type' => 'Debit',
+                    'amount' => $totalCost,
+                    'description' => 'Pembayaran Ongkir',
+                ]);
+            }
+
             $shipment = Shipment::create([
                 'tracking_number' => 'AWB-' . date('Ymd') . '-' . strtoupper(Str::random(4)),
                 'sender_id' => $validate['sender_id'],
@@ -73,9 +89,18 @@ class ShipmentController extends Controller
             
             // Create pending payment
             $shipment->payment()->create([
-                'amount_paid' => 0,
-                'status' => 'Pending'
+                'amount_paid' => $validate['payment_method'] === 'Wallet' ? $totalCost : 0,
+                'status' => $validate['payment_method'] === 'Wallet' ? 'Paid' : 'Pending',
+                'payment_method' => $validate['payment_method']
             ]);
+
+            // Update transaction reference if Wallet
+            if ($validate['payment_method'] === 'Wallet' && isset($wallet)) {
+                $wallet->transactions()->latest()->first()->update([
+                    'reference_id' => $shipment->tracking_number,
+                    'description' => 'Pembayaran Ongkir Resi ' . $shipment->tracking_number,
+                ]);
+            }
 
             DB::commit();
             return to_route('shipment.index')->withSuccess('Pengiriman berhasil dibuat');

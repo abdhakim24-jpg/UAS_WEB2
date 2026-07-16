@@ -334,7 +334,7 @@
                 </li>
             @endif
 
-            @if (Auth::user()->role === 'Customer')
+            @if(Auth::user()->role === 'Pelanggan' || Auth::user()->role === 'Superadmin')
                 <li class="nav-heading">Layanan Pelanggan</li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('complaint.*') ? '' : 'collapsed' }}"
@@ -377,13 +377,33 @@
                 </li>
             @endif
 
-            @if (Auth::user()->role == 'Customer')
+            @if (Auth::user()->role == 'Pelanggan')
                 <li class="nav-heading">Pengguna</li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('address-book.*') ? '' : 'collapsed' }}"
                         href="{{ route('address-book.index') }}">
                         <i class='bx bxs-book-content'></i>
                         <span>Buku Alamat Saya</span>
+                    </a>
+                </li>
+            @endif
+
+            @if(Auth::user()->role === 'Pelanggan' || Auth::user()->role === 'Superadmin')
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('wallet.*') ? '' : 'collapsed' }}"
+                        href="{{ route('wallet.index') }}">
+                        <i class='bx bx-wallet'></i>
+                        <span>Corporate Wallet</span>
+                    </a>
+                </li>
+            @endif
+
+            @if(in_array(Auth::user()->role, ['Kurir', 'Admin', 'Superadmin']))
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('route.*') ? '' : 'collapsed' }}"
+                        href="{{ route('route.index') }}">
+                        <i class='bx bx-map-alt'></i>
+                        <span>Peta Rute Kurir</span>
                     </a>
                 </li>
             @endif

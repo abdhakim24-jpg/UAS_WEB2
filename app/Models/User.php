@@ -35,6 +35,16 @@ class User extends Authenticatable
         return $this->hasMany(AddressBook::class);
     }
 
+    public function branches()
+    {
+        return $this->belongsToMany(Branch::class, 'branch_user', 'user_id', 'branch_id');
+    }
+
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
+    }
+
     public function sentShipments()
     {
         return $this->hasMany(Shipment::class, 'sender_id');

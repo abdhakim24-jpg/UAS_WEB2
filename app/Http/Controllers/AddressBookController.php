@@ -30,10 +30,14 @@ class AddressBookController extends Controller
             'contact_name' => 'required',
             'phone' => 'required',
             'full_address' => 'required',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
         ], [
             'contact_name.required' => 'Nama Kontak wajib diisi',
             'phone.required' => 'Nomor Telepon wajib diisi',
             'full_address.required' => 'Alamat Lengkap wajib diisi',
+            'latitude.numeric' => 'Latitude harus berupa angka',
+            'longitude.numeric' => 'Longitude harus berupa angka',
         ]);
 
         $validate['user_id'] = Auth::id();
@@ -81,10 +85,14 @@ class AddressBookController extends Controller
             'contact_name' => 'required',
             'phone' => 'required',
             'full_address' => 'required',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
         ], [
             'contact_name.required' => 'Nama Kontak wajib diisi',
             'phone.required' => 'Nomor Telepon wajib diisi',
             'full_address.required' => 'Alamat Lengkap wajib diisi',
+            'latitude.numeric' => 'Latitude harus berupa angka',
+            'longitude.numeric' => 'Longitude harus berupa angka',
         ]);
 
         DB::beginTransaction();
