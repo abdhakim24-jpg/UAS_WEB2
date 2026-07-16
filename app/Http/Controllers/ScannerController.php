@@ -34,6 +34,10 @@ class ScannerController extends Controller
                 'recorded_at' => now(),
                 'updated_by' => auth()->id()
             ]);
+
+            // Dispatch event
+            event(new \App\Events\TrackingUpdated($shipment, $validate['status'], 'Pusat Sortir Utama'));
+
             $updatedCount++;
         }
 

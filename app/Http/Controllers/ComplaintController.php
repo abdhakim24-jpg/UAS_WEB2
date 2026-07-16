@@ -44,15 +44,30 @@ class ComplaintController extends Controller
             'shipment_id' => 'required|exists:shipments,id',
             'subject' => 'required|string|max:255',
             'description' => 'required|string',
+            'is_claim' => 'nullable|boolean',
+            'claim_amount' => 'required_if:is_claim,1|nullable|numeric|min:0',
+            'evidence' => 'required_if:is_claim,1|nullable|image|max:2048'
         ]);
 
-        Complaint::create([
+        $data = [
             'shipment_id' => $validate['shipment_id'],
             'user_id' => Auth::id(),
             'subject' => $validate['subject'],
             'description' => $validate['description'],
             'status' => 'Open',
-        ]);
+        ];
+
+        if (!empty($validate['is_claim'])) {
+            $data['is_claim'] = true;
+            $data['claim_amount'] = $validate['claim_amount'];
+            $data['claim_status'] = 'Pending';
+            
+            if ($request->hasFile('evidence')) {
+                $data['evidence_path'] = $request->file('evidence')->store('evidences', 'public');
+            }
+        }
+
+        Complaint::create($data);
 
         return to_route('complaint.index')->withSuccess('Tiket keluhan berhasil dibuat.');
     }
@@ -75,12 +90,23 @@ class ComplaintController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
-        $validate = $request->validate([
+        $rules = [
             'status' => 'required|in:Open,Investigating,Closed',
-        ]);
+        ];
 
-        $complaint->update(['status' => $validate['status']]);
+        if ($complaint->is_claim) {
+            $rules['claim_status'] = 'required|in:Pending,Approved,Rejected,Paid';
+        }
 
-        return to_route('complaint.index')->withSuccess('Status keluhan berhasil diperbarui.');
+        $validate = $request->validate($rules);
+
+        $data = ['status' => $validate['status']];
+        if (isset($validate['claim_status'])) {
+            $data['claim_status'] = $validate['claim_status'];
+        }
+
+        $complaint->update($data);
+
+        return to_route('complaint.index')->withSuccess('Status keluhan & klaim berhasil diperbarui.');
     }
 }

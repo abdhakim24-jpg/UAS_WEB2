@@ -38,19 +38,38 @@ class ShipmentController extends Controller
             'origin_branch_id' => 'required|exists:branches,id',
             'service_id' => 'required|exists:services,id',
             'weight_kg' => 'required|numeric|min:0.1',
+            'has_insurance' => 'nullable|boolean',
+            'insurance_value' => 'required_if:has_insurance,1|nullable|numeric|min:0',
         ]);
 
+        $sender = User::findOrFail($validate['sender_id']);
+        $receiver = User::findOrFail($validate['receiver_id']);
         $service = Service::findOrFail($validate['service_id']);
-        $cost = $service->base_price + ($validate['weight_kg'] * ($service->base_price / 10));
 
-        $validate['tracking_number'] = 'AWB-' . date('Ymd') . '-' . strtoupper(Str::random(4));
-        $validate['total_cost'] = $cost;
-        $validate['current_status'] = 'Pending';
+        // Base cost
+        $totalCost = $service->base_price + ($validate['weight_kg'] * ($service->base_price / 10));
+        
+        // Insurance cost
+        if (!empty($validate['has_insurance']) && $validate['has_insurance'] == 1) {
+            $insuranceCost = $validate['insurance_value'] * 0.01; // 1%
+            $totalCost += $insuranceCost;
+        }
 
         DB::beginTransaction();
 
         try {
-            $shipment = Shipment::create($validate);
+            $shipment = Shipment::create([
+                'tracking_number' => 'AWB-' . date('Ymd') . '-' . strtoupper(Str::random(4)),
+                'sender_id' => $validate['sender_id'],
+                'receiver_id' => $receiver->id,
+                'origin_branch_id' => $validate['origin_branch_id'],
+                'service_id' => $validate['service_id'],
+                'weight_kg' => $validate['weight_kg'],
+                'total_cost' => $totalCost,
+                'current_status' => 'Pending',
+                'has_insurance' => !empty($validate['has_insurance']),
+                'insurance_value' => !empty($validate['has_insurance']) ? $validate['insurance_value'] : null,
+            ]);
             
             // Create pending payment
             $shipment->payment()->create([
@@ -135,6 +154,9 @@ class ShipmentController extends Controller
             ]);
             
             $shipment->update(['current_status' => $validate['status']]);
+
+            // Dispatch event
+            event(new \App\Events\TrackingUpdated($shipment, $validate['status'], $validate['location']));
 
             DB::commit();
             return back()->withSuccess('Riwayat pelacakan berhasil ditambahkan');

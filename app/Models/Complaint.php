@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-#[Fillable(['shipment_id', 'user_id', 'subject', 'description', 'status'])]
+#[Fillable(['shipment_id', 'user_id', 'subject', 'description', 'status', 'is_claim', 'evidence_path', 'claim_amount', 'claim_status'])]
 class Complaint extends Model
 {
     /** @use HasFactory<\Database\Factories\ComplaintFactory> */

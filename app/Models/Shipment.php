@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-#[Fillable(['tracking_number', 'sender_id', 'receiver_id', 'origin_branch_id', 'service_id', 'weight_kg', 'total_cost', 'current_status'])]
+#[Fillable(['tracking_number', 'sender_id', 'receiver_id', 'origin_branch_id', 'service_id', 'weight_kg', 'total_cost', 'current_status', 'has_insurance', 'insurance_value'])]
 class Shipment extends Model
 {
     /** @use HasFactory<\Database\Factories\ShipmentFactory> */

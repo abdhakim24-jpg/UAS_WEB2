@@ -46,11 +46,57 @@
                         @endforeach
                     </select>
                     @error('service_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                </div>
-                <div class="col-md-4">
-                    <label for="weight_kg" class="form-label required">Berat (Kg)</label>
-                    <input class="form-control @error('weight_kg') is-invalid @enderror" type="number" step="0.1" min="0.1" id="weight_kg" name="weight_kg" required value="{{ old('weight_kg') }}">
-                    @error('weight_kg') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="has_insurance" name="has_insurance" value="1" {{ old('has_insurance') ? 'checked' : '' }}>
+                        <label class="form-check-label fw-bold text-primary" for="has_insurance">
+                            Gunakan Asuransi Pengiriman
+                        </label>
+                    </div>
+                    
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+                            // Select2 init
+                            $('.select2').select2({
+                                theme: 'bootstrap-5'
+                            });
+
+                            // Toggle insurance
+                            const cbInsurance = document.getElementById('has_insurance');
+                            const boxInsurance = document.getElementById('insurance_value_container');
+                            const inputInsurance = document.getElementById('insurance_value');
+
+                            function toggleInsurance() {
+                                if (cbInsurance.checked) {
+                                    boxInsurance.style.display = 'block';
+                                    inputInsurance.setAttribute('required', 'required');
+                                } else {
+                                    boxInsurance.style.display = 'none';
+                                    inputInsurance.removeAttribute('required');
+                                }
+                            }
+
+                            if (cbInsurance) {
+                                cbInsurance.addEventListener('change', toggleInsurance);
+                                toggleInsurance(); // initial run
+                            }
+                        });
+                    </script>
+                    
+                    <div class="mb-4" id="insurance_value_container" style="display: none;">
+                        <label for="insurance_value" class="form-label">Nilai Barang (Untuk Asuransi)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="number" class="form-control @error('insurance_value') is-invalid @enderror" id="insurance_value" name="insurance_value" value="{{ old('insurance_value') }}">
+                        </div>
+                        <small class="text-muted">Biaya asuransi adalah 1% dari nilai barang.</small>
+                        @error('insurance_value') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="weight_kg" class="form-label required">Berat Barang (kg)</label>
+                        <input type="number" step="0.1" min="0.1" class="form-control @error('weight_kg') is-invalid @enderror" id="weight_kg" name="weight_kg" value="{{ old('weight_kg') }}" required>
+                        @error('weight_kg') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
                 </div>
             </div>
 
