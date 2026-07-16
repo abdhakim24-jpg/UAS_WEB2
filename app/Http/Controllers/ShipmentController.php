@@ -105,6 +105,8 @@ class ShipmentController extends Controller
             DB::rollBack();
             return to_route('shipment.index')->withError('Gagal menghapus data: ' . $e->getMessage());
         }
+    }
+
     public function storeTracking(Request $request, Shipment $shipment)
     {
         $validate = $request->validate([
