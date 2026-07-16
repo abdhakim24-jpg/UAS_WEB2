@@ -58,5 +58,74 @@
                 </div>
             </div>
         </div>
+
+        <div class="mt-4">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Riwayat Pelacakan</h6>
+            <div class="table-responsive mb-4">
+                <table class="table table-sm table-striped">
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Status</th>
+                            <th>Lokasi</th>
+                            <th>Pembaruan Oleh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($shipment->trackingHistories()->latest('recorded_at')->get() as $history)
+                            <tr>
+                                <td>{{ $history->recorded_at->format('d/m/Y H:i') }}</td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ $history->status }}</span>
+                                </td>
+                                <td>{{ $history->location }}</td>
+                                <td>{{ $history->updater->name ?? 'Sistem' }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">Belum ada riwayat</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            @if(in_array(Auth::user()->role, ['Superadmin', 'Admin']))
+            <div class="card bg-light border-0 shadow-none">
+                <div class="card-body p-3">
+                    <h6 class="fw-bold mb-3">Tambah Riwayat Pelacakan</h6>
+                    <form action="{{ route('shipment.tracking.store', $shipment) }}" method="post">
+                        @csrf
+                        <div class="row g-2">
+                            <div class="col-md-3">
+                                <label class="form-label small">Status</label>
+                                <select class="form-select form-select-sm" name="status" required>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Processing">Processing</option>
+                                    <option value="In Transit">In Transit</option>
+                                    <option value="Delivered">Delivered</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Lokasi</label>
+                                <input type="text" class="form-control form-control-sm" name="location" required placeholder="Contoh: Gudang Jakarta">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">Waktu</label>
+                                <input type="datetime-local" class="form-control form-control-sm" name="recorded_at" required value="{{ date('Y-m-d\TH:i') }}">
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary btn-sm w-100">Simpan</button>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <input type="text" class="form-control form-control-sm" name="proof_of_delivery" placeholder="Catatan tambahan / Bukti (opsional)">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            @endif
+        </div>
     </div>
 </div>

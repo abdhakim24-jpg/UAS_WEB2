@@ -44,4 +44,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Shipment::class, 'receiver_id');
     }
+
+    public function trackingUpdates()
+    {
+        return $this->hasMany(TrackingHistory::class, 'updated_by');
+    }
 }

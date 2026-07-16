@@ -32,4 +32,9 @@ class Shipment extends Model
     {
         return $this->belongsTo(Service::class);
     }
+
+    public function trackingHistories()
+    {
+        return $this->hasMany(TrackingHistory::class);
+    }
 }

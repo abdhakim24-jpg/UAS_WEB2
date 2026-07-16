@@ -105,5 +105,33 @@ class ShipmentController extends Controller
             DB::rollBack();
             return to_route('shipment.index')->withError('Gagal menghapus data: ' . $e->getMessage());
         }
+    public function storeTracking(Request $request, Shipment $shipment)
+    {
+        $validate = $request->validate([
+            'status' => 'required|in:Pending,Processing,In Transit,Delivered,Cancelled',
+            'location' => 'required|string|max:255',
+            'proof_of_delivery' => 'nullable|string',
+            'recorded_at' => 'required|date',
+        ]);
+
+        DB::beginTransaction();
+
+        try {
+            $shipment->trackingHistories()->create([
+                'updated_by' => \Illuminate\Support\Facades\Auth::id(),
+                'status' => $validate['status'],
+                'location' => $validate['location'],
+                'proof_of_delivery' => $validate['proof_of_delivery'],
+                'recorded_at' => $validate['recorded_at'],
+            ]);
+            
+            $shipment->update(['current_status' => $validate['status']]);
+
+            DB::commit();
+            return back()->withSuccess('Riwayat pelacakan berhasil ditambahkan');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withError('Gagal menambahkan riwayat: ' . $e->getMessage());
+        }
     }
 }

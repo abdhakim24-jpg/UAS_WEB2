@@ -7,8 +7,10 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
+
+Route::get('/track', [\App\Http\Controllers\TrackingController::class, 'index'])->name('track.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'index'])->name('login');
@@ -25,6 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/dashboard/update', [DashboardController::class, 'update'])->name('dashboard.update');
 
     Route::resource('/user', UserController::class)->middleware('role:Superadmin');
+    
+    Route::post('/shipment/{shipment}/tracking', [\App\Http\Controllers\ShipmentController::class, 'storeTracking'])->name('shipment.tracking.store')->middleware('role:Superadmin,Admin');
     Route::resource('/shipment', \App\Http\Controllers\ShipmentController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/branch', \App\Http\Controllers\BranchController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/service', \App\Http\Controllers\ServiceController::class)->middleware('role:Superadmin,Admin');

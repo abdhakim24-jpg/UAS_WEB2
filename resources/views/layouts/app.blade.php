@@ -284,6 +284,17 @@
                 </a>
             </li>
 
+            @if (in_array(Auth::user()->role, ['Superadmin', 'Admin', 'Customer']))
+                <li class="nav-heading">Layanan Publik</li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('track.*') ? '' : 'collapsed' }}"
+                        href="{{ route('track.index') }}">
+                        <i class='bx bx-search-alt'></i>
+                        <span>Cek Resi (Tracking)</span>
+                    </a>
+                </li>
+            @endif
+
             @if (in_array(Auth::user()->role, ['Superadmin', 'Admin']))
                 <li class="nav-heading">Operasional</li>
                 <li class="nav-item">
