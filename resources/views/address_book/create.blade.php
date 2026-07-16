@@ -1,0 +1,27 @@
+<x-app>
+    <x-slot:title>{{ $title }}</x-slot:title>
+    <div class="card shadow-lg p-3">
+        <form action="{{ route('address-book.store') }}" method="post" class="form">
+            @csrf
+            <div class="mb-3">
+                <label for="contact_name" class="form-label required">Nama Kontak</label>
+                <input class="form-control @error('contact_name') is-invalid @enderror" type="text" id="contact_name" name="contact_name" required value="{{ old('contact_name') }}">
+                @error('contact_name') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label required">Nomor Telepon</label>
+                <input class="form-control @error('phone') is-invalid @enderror" type="text" id="phone" name="phone" required value="{{ old('phone') }}">
+                @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+            <div class="mb-3">
+                <label for="full_address" class="form-label required">Alamat Lengkap</label>
+                <textarea class="form-control @error('full_address') is-invalid @enderror" id="full_address" name="full_address" rows="3" required>{{ old('full_address') }}</textarea>
+                @error('full_address') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+            <div class="text-end">
+                <a href="{{ route('address-book.index') }}" class="btn btn-warning me-1">Batal</a>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+        </form>
+    </div>
+</x-app>

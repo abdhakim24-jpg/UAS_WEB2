@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function addressBooks()
+    {
+        return $this->hasMany(AddressBook::class);
+    }
 }

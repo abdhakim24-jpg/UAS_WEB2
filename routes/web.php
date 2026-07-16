@@ -28,6 +28,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('/branch', \App\Http\Controllers\BranchController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/service', \App\Http\Controllers\ServiceController::class)->middleware('role:Superadmin,Admin');
     Route::resource('/vehicle', \App\Http\Controllers\VehicleController::class)->middleware('role:Superadmin,Admin');
+    Route::resource('/promo', \App\Http\Controllers\PromoController::class)->middleware('role:Superadmin,Admin');
+    Route::resource('/address-book', \App\Http\Controllers\AddressBookController::class)->middleware('role:Customer');
 
     Route::get('/setting', [SettingController::class, 'index'])->name('setting.index');
     Route::put('/setting/{setting}/update', [SettingController::class, 'update'])->name('setting.update');

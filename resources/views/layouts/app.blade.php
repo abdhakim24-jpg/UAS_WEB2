@@ -307,6 +307,24 @@
                         <span>Armada (Vehicle)</span>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('promo.*') ? '' : 'collapsed' }}"
+                        href="{{ route('promo.index') }}">
+                        <i class='bx bx-purchase-tag-alt'></i>
+                        <span>Promo (Kupon)</span>
+                    </a>
+                </li>
+            @endif
+
+            @if (Auth::user()->role == 'Customer')
+                <li class="nav-heading">Pengguna</li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('address-book.*') ? '' : 'collapsed' }}"
+                        href="{{ route('address-book.index') }}">
+                        <i class='bx bxs-book-content'></i>
+                        <span>Buku Alamat Saya</span>
+                    </a>
+                </li>
             @endif
 
             @if (Auth::user()->role == 'Superadmin')

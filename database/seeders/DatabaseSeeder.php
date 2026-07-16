@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             BranchSeeder::class,
             ServiceSeeder::class,
             VehicleSeeder::class,
+            PromoSeeder::class,
+            AddressBookSeeder::class,
         ]);
     }
 }
