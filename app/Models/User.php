@@ -49,4 +49,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(TrackingHistory::class, 'updated_by');
     }
+
+    public function complaints()
+    {
+        return $this->hasMany(Complaint::class);
+    }
 }

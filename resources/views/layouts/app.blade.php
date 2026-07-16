@@ -311,6 +311,24 @@
                         <span>Keuangan (Payments)</span>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('complaint.*') ? '' : 'collapsed' }}"
+                        href="{{ route('complaint.index') }}">
+                        <i class='bx bx-support'></i>
+                        <span>Keluhan / Bantuan</span>
+                    </a>
+                </li>
+            @endif
+
+            @if (Auth::user()->role === 'Customer')
+                <li class="nav-heading">Layanan Pelanggan</li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('complaint.*') ? '' : 'collapsed' }}"
+                        href="{{ route('complaint.index') }}">
+                        <i class='bx bx-support'></i>
+                        <span>Pusat Bantuan / Tiket</span>
+                    </a>
+                </li>
             @endif
 
             @if (in_array(Auth::user()->role, ['Superadmin', 'Admin']))

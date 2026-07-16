@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             ShipmentSeeder::class,
             TrackingHistorySeeder::class,
             PaymentSeeder::class,
+            ComplaintSeeder::class,
         ]);
     }
 }
